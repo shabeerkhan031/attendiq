@@ -1,0 +1,16 @@
+{
+  "name": "attendiq",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Digital Student Attendance Management — React + Express + SQLite",
+  "engines": { "node": ">=22.5.0" },
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "build": "npm run install:all && npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "seed": "npm --prefix server run seed",
+    "test": "npm --prefix server test"
+  }
+}

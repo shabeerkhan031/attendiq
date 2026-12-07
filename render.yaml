@@ -1,0 +1,29 @@
+# Render Blueprint: New + > Blueprint > pick this repo.
+# NOTE: a persistent disk requires a paid instance type (starter or higher).
+services:
+  - type: web
+    name: attendiq
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: attendance-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: /data/attendance.db
+      - key: APP_TZ
+        value: Asia/Kolkata
+      - key: AUTO_SEED
+        value: "false"          # real deployment: no demo students
+      - key: SHOW_DEMO_HINTS
+        value: "false"
+      - key: PROFESSOR_USERNAME
+        value: professor
+      - key: PROFESSOR_NAME
+        value: Prof. Your Name
+      - key: PROFESSOR_PASSWORD
+        sync: false             # you will be prompted for this on first deploy
